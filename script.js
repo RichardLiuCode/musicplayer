@@ -21,24 +21,22 @@ document.getElementById("uploadBtn").addEventListener("click", function () {
     };
     audioName = selectedFile.name;
     console.log(selectedFile);
-    if (selectedFile) {
-        const reader = new FileReader();
-        reader.onload = function (file) {
-            const audio = file.target.result;
-            document.getElementById("player-source").src = audio;
-            player.load();
-            document.querySelector(".homePage").style.display = "none";
-            document.querySelector(".playPage").style.display = "flex";
-            document.getElementById("subtitleText").textContent = audioName;
-            document.getElementById("play-button").style.backgroundImage = "url(\"playIcon.png\")";
-            document.getElementById("play-button").style.backgroundSize = "70%";
-            isPlaying = false;
-            if (isPlaying) {
-                player.pause();
-            }
 
-        };
-        reader.readAsDataURL(selectedFile);
+
+    if (selectedFile) {
+        const fileURL = URL.createObjectURL(selectedFile);
+        document.getElementById("player-source").src = fileURL;
+        player.load();
+        document.querySelector(".homePage").style.display = "none";
+        document.querySelector(".playPage").style.display = "flex";
+        document.getElementById("subtitleText").textContent = audioName;
+        document.getElementById("play-button").style.backgroundImage = "url(\"playIcon.png\")";
+        document.getElementById("play-button").style.backgroundSize = "70%";
+        isPlaying = false;
+        if (isPlaying) {
+            player.pause();
+        }
+
     }
 });
 
